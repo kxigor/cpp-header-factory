@@ -18,6 +18,7 @@
     "productivity"
   ],
   "publisher": "kxigor",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/kxigor/cpp-header-factory"
