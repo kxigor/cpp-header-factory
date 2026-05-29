@@ -62,6 +62,77 @@
           "type": "boolean",
           "default": true,
           "description": "Use same header size for level 0 and level 1 (global scope and first level)"
+        },
+        "cppHeaderFactory.fillCharacter": {
+          "type": "string",
+          "default": "=",
+          "description": "Character(s) used to fill the header. A single character like '=', '-', '*', '#', or a short repeating pattern like '-='."
+        },
+        "cppHeaderFactory.commentStyle": {
+          "type": "string",
+          "enum": [
+            "block",
+            "line"
+          ],
+          "enumDescriptions": [
+            "Block comment: /*===== Title =====*/",
+            "Line comment: //===== Title ====="
+          ],
+          "default": "block",
+          "description": "Comment style used for the generated header."
+        },
+        "cppHeaderFactory.titleCase": {
+          "type": "string",
+          "enum": [
+            "none",
+            "upper",
+            "title"
+          ],
+          "enumDescriptions": [
+            "Keep the title exactly as typed",
+            "UPPERCASE the whole title",
+            "Capitalize Each Word"
+          ],
+          "default": "none",
+          "description": "Letter-case transform applied to the title text."
+        },
+        "cppHeaderFactory.alignment": {
+          "type": "string",
+          "enum": [
+            "center",
+            "left",
+            "right"
+          ],
+          "enumDescriptions": [
+            "Center the title: /*===== Title =====*/",
+            "Left-align the title: /* Title ==========*/",
+            "Right-align the title: /*========== Title */"
+          ],
+          "default": "center",
+          "description": "Where the title sits within the header."
+        },
+        "cppHeaderFactory.padding": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "description": "Number of spaces between the fill characters and the title."
+        },
+        "cppHeaderFactory.markerGap": {
+          "type": "string",
+          "default": "",
+          "description": "Text inserted between the comment marker (// or /*) and the fill. Set to a single space for '// ===== Title =====' style, or any custom string."
+        },
+        "cppHeaderFactory.indentSize": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "description": "Leading-whitespace characters per nesting level, used to auto-detect header size. Use 2 or 4 for space indentation, or 1 if you indent with tabs."
+        },
+        "cppHeaderFactory.maxNestingLevel": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "Maximum nesting level the auto-sizing will count to (deeper indentation is clamped to this level)."
         }
       }
     }
